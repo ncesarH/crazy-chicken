@@ -10,7 +10,6 @@ import {
   onSnapshot,
 } from "firebase/firestore";
 
-
 export const Opiniones = () => {
   const [calificacion, setCalificacion] = useState(0);
   const [opiniones, setOpiniones] = useState([]);
@@ -97,85 +96,82 @@ export const Opiniones = () => {
           ),
         )}
       </div>
-      <div className="contenedor_opiniones_formulario">
-        <div className="opiniones_registradas">
-          {opiniones.map((opinion) => (
-            <article key={opinion.id} className="opinion_mostrada">
-              <h4 className="nombre_opinion_mostrada">{opinion.nombre}</h4>
-              <p className="fecha_opinion_mostrada">
-                {opinion.fecha?.toDate().toLocaleDateString("es-CO")}
-              </p>
-              <p>{"⭐".repeat(opinion.calificacion)}</p>
-              <p className="comentario_opinion_mostrada">
-                {opinion.comentario}
-              </p>
-            </article>
+
+      <div className="opiniones_registradas">
+        {opiniones.map((opinion) => (
+          <article key={opinion.id} className="opinion_mostrada">
+            <h4 className="nombre_opinion_mostrada">{opinion.nombre}</h4>
+            <p className="fecha_opinion_mostrada">
+              {opinion.fecha?.toDate().toLocaleDateString("es-CO")}
+            </p>
+            <p>{"⭐".repeat(opinion.calificacion)}</p>
+            <p className="comentario_opinion_mostrada">{opinion.comentario}</p>
+          </article>
+        ))}
+      </div>
+      <form
+        className="formulario_opiniones"
+        onSubmit={(e) => {
+          handleOpinion(e, calificacion);
+        }}
+      >
+        <h3 className="titulo_formulario_opiniones">VALORANOS!!!!</h3>
+        <label className="label_formularo_opiniones">
+          Nombre:
+          <br />
+          <input
+            name="nombre"
+            type="text"
+            className="entrada_nombre_opiniones"
+            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ]+(\s+[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*"
+            title="Debes ingresar al menos una palabra."
+            required
+          />
+        </label>
+
+        <label className="label_formularo_opiniones">
+          Comentario:
+          <br />
+          <textarea
+            name="comentario"
+            className="entrada_opinion"
+            placeholder="Cuéntanos cómo fue tu experiencia..."
+            required
+            minLength={10}
+            maxLength={300}
+          />
+        </label>
+
+        <div>
+          <p className="label_formularo_opiniones">Calificación:</p>
+          {[1, 2, 3, 4, 5].map((estrella) => (
+            <button
+              key={estrella}
+              type="button"
+              onClick={() => setCalificacion(estrella)}
+              className="estrella"
+            >
+              {estrella <= calificacion ? (
+                <FaStar className="estrella-activa" />
+              ) : (
+                <FaRegStar className="estrella-inactiva" />
+              )}
+            </button>
           ))}
         </div>
-        <form
-          className="formulario_opiniones"
-          onSubmit={(e) => {
-            handleOpinion(e, calificacion);
-          }}
-        >
-          <h3 className="titulo_formulario_opiniones">VALORANOS!!!!</h3>
-          <label className="label_formularo_opiniones">
-            Nombre:
-            <br />
-            <input
-              name="nombre"
-              type="text"
-              className="entrada_nombre_opiniones"
-              pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ]+"
-              title="Debes ingresar al menos una palabra."
-              required
-            />
-          </label>
 
-          <label className="label_formularo_opiniones">
-            Comentario:
-            <br />
-            <textarea
-              name="comentario"
-              className="entrada_opinion"
-              placeholder="Cuéntanos cómo fue tu experiencia..."
-              required
-              minLength={10}
-              maxLength={300}
-            />
-          </label>
-
-          <div>
-            <p className="label_formularo_opiniones">Calificación:</p>
-            {[1, 2, 3, 4, 5].map((estrella) => (
-              <button
-                key={estrella}
-                type="button"
-                onClick={() => setCalificacion(estrella)}
-                className="estrella"
-              >
-                {estrella <= calificacion ? (
-                  <FaStar className="estrella-activa" />
-                ) : (
-                  <FaRegStar className="estrella-inactiva" />
-                )}
-              </button>
-            ))}
-          </div>
-
-          <button className="boton_comentar_opiniones">ENVIAR</button>
-          {mensaje === "vacio" && (
-            <p className="mensaje_informativo">
-              Por favor indique una calificacion en estrellas entre 1 a 5
-            </p>
-          )}
-          {mensaje === "ok" && (
-            <p className="mensaje_informativo">
-              Su opinion fue registrada, gracias.
-            </p>
-          )}
-        </form>
-      </div>
+        <button className="boton_comentar_opiniones">ENVIAR</button>
+        {mensaje === "vacio" && (
+          <p className="mensaje_informativo">
+            Por favor indique una calificacion en estrellas entre 1 a 5
+          </p>
+        )}
+        {mensaje === "ok" && (
+          <p className="mensaje_informativo">
+            Su opinion fue registrada, gracias.
+          </p>
+        )}
+      </form>
     </section>
   );
 };
