@@ -1,0 +1,113 @@
+.footer {
+  background: radial-gradient(
+    circle at center,
+    #7a0b0b 0%,
+    #4b0505 40%,
+    #250202 75%,
+    #120000 100%
+  );
+  width: 100%;
+  height: auto;
+}
+
+.titulo_principal_footer {
+  color: #ffc107;
+  font-size: clamp(15px, 2vw, 25px);
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding-top: 40px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.titulo_secundario_footer {
+  color: white;
+  font-size: clamp(12px, 2vw, 20px);
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.imagen_footer {
+  width: 20px;
+  height: 20px;
+}
+
+.contenido_footer {
+  display: flex;
+  margin: 20px auto;
+  width: 90%;
+  justify-content: space-around;
+}
+
+.ubicacion_footer,
+.whastapp_footer,
+.horarios_footer {
+  width: 30%;
+  font-size: clamp(0.8rem, 1.2vw, 1.6rem);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.whastapp_footer {
+  width: 30%;
+  overflow-wrap: break-word;
+}
+
+.link_footer {
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s ease;
+  font-size: clamp(0.8rem, 1.2vw, 1.6rem);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.link_footer:hover {
+  color: green;
+}
+
+.lista_horarios_footer {
+  list-style-type: none;
+}
+
+.titulo_referencia_footer {
+  border-bottom: solid 2px yellow;
+  margin-bottom: 15px;
+  color: white;
+  font-size: clamp(0.8rem, 1.2vw, 1.6rem);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.social_footer {
+  display: flex;
+  flex-direction: column;
+
+  margin: 50px auto;
+  justify-content: center;
+  width: 25%;
+}
+
+.social_footer a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.texto_final_footer {
+  color: white;
+  font-size: clamp(0.7rem, 1.1vw, 1.4rem);
+  display: flex;
+}
+
+.contenedor_final_footer {
+  display: flex;
+  padding: 15px;
+  justify-content: space-between;
+}

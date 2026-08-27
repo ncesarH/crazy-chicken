@@ -1,0 +1,211 @@
+.administracion {
+  width: 100%;
+
+  padding-bottom: 30px;
+}
+
+.titulo_secundario_administracion {
+  text-align: center;
+  color: white;
+  font-size: clamp(12px, 2vw, 20px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1px;
+  margin-top: 30px;
+}
+
+.boton_agregar_plato_administracion {
+  margin: 20px auto;
+  display: block;
+  background-color: #febe02;
+  color: #4b0000;
+
+  border: 2px solid red;
+  border-radius: 20px;
+
+  font-size: clamp(0.7rem, 0.8vw, 1.2rem);
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+  padding: 6px;
+}
+
+.boton_agregar_plato_administracion:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_agregar_plato_administracion:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.platos_disponibles {
+  width: 100%;
+  display: flex;
+  gap: 50px;
+  margin: 20px auto;
+  color: white;
+  font-size: clamp(0.8rem, 1vw, 1.6rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.plato {
+  border: solid 3px #febe02;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: space-around;
+  width: 70%;
+}
+
+@media (min-width: 600px) {
+  .plato {
+    width: 40%;
+  }
+}
+
+.plato p {
+  border-bottom: 1px solid red;
+}
+
+.boton_plato_administracion,
+.boton_formulario_agregar_plato {
+  background-color: #febe02;
+  color: #4b0000;
+  width: 50%;
+
+  border: 2px solid red;
+  border-radius: 20px;
+
+  font-size: clamp(0.5rem, 0.9vw, 1.6rem);
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+  padding: 3px;
+  margin-top: 20px;
+}
+
+.boton_plato_administracion:hover,
+.boton_formulario_agregar_plato:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_plato_administracion:active,
+.boton_formulario_agregar_plato:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.subtitulo_administracion {
+  color: white;
+  font-size: clamp(1.2rem, 1.4vw, 1.8rem);
+  text-align: center;
+}
+
+.formulario_agregar_plato_administracion {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin: 0 auto;
+  margin-bottom: 30px;
+  gap: 15px;
+  border: 2px solid red;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.label_formulario_agregar_plato {
+  color: white;
+  font-size: clamp(0.7rem, 1vw, 1.4rem);
+  width: 80%;
+}
+
+.entrada_formulario_agregar_plato {
+  width: 80%;
+  height: 30px;
+  padding: 4px;
+  background-color: #0d0d0c;
+  color: #febe02;
+
+  border: 2px solid #febe02;
+  border-radius: 8px;
+
+  font-size: clamp(0.5rem, 1vw, 0.8rem);
+  font-weight: 300;
+  text-align: center;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.entrada_formulario_agregar_plato:hover {
+  background-color: #1b1b1b;
+  box-shadow: 0 0 8px rgba(254, 190, 2, 0.6);
+}
+
+.entrada_formulario_agregar_plato:focus {
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+}
+
+.entrada_formulario_agregar_plato::-webkit-inner-spin-button,
+.entrada_formulario_agregar_plato::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.entrada_formulario_agregar_plato {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.formulario_editar_plato_administracion {
+  display: flex;
+  flex-direction: column;
+  width: 130%;
+  margin: 0 auto;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+.mensaje_administracion {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.plato .mensaje_administracion {
+  border: none;
+}
+
+.imagen_actual_edicion {
+  margin-top: 10px;
+  width: 60%;
+  height: 70px;
+  border: 1px solid white;
+  border-radius: 10px;
+}
+
+@media (min-width: 900px) {
+  .imagen_actual_edicion {
+    width: 40%;
+  }
+}

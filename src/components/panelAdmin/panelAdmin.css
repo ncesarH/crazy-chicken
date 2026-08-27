@@ -1,0 +1,88 @@
+.seccion_administrativa {
+  width: 100%;
+  background: radial-gradient(
+    circle at center,
+    #7a0b0b 0%,
+    #4b0505 40%,
+    #250202 75%,
+    #120000 100%
+  );
+  padding-bottom: 30px;
+}
+
+.titulo_principal_administracion {
+  background-color: #febe02;
+  display: flex;
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 20px;
+  border: 3px solid rgb(255, 0, 0);
+}
+
+@media (min-width: 900px) {
+  .titulo_principal_administracion {
+    font-size: 25px;
+  }
+}
+
+.titulo_secundario_administrativo {
+  text-align: center;
+  color: #febe02;
+  font-size: clamp(12px, 2vw, 20px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1px;
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+
+.boton_cerrar_sesion_administracion {
+  display: block;
+  margin: 0 auto;
+  margin-top: 30px;
+  color: red;
+  background-color: #febe02;
+  padding: 5px;
+  border-radius: 10px;
+  border: 2px solid white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.boton_cerrar_sesion_administracion:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_cerrar sesion_administracion:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.contenedor_botones {
+  
+  margin: 0 auto;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.boton_menu_administrativo {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: aliceblue;
+  text-decoration: underline;
+  
+}
+
+.boton_menu_administrativo:hover{
+  border: 2px solid red;
+  color:#febe02;
+}

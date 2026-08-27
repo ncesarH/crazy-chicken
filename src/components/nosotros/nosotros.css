@@ -1,0 +1,57 @@
+.nosotros {
+  background: radial-gradient(
+    circle at center,
+    #7a0b0b 0%,
+    #4b0505 40%,
+    #250202 75%,
+    #120000 100%
+  );
+  width: 100%;
+  height: auto;
+}
+
+.titulo_nosotros {
+  color: darkorange;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: clamp(1.3rem, 2.3vw, 2.5rem);
+}
+
+.parrafo_nosotros {
+  color: white;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.contenedor_parrafos_nosotros {
+  padding: 50px;
+}
+
+.imagen_nosotros {
+  width: 100%;
+  display: block;
+  margin: 50px auto;
+  /* Marco */
+  border: 8px solid #ffcc00;
+  border-radius: 20px;
+
+  /* Espacio entre la imagen y el marco */
+  padding: 8px;
+
+  /* Fondo del marco */
+  background-color: #7a0b0b;
+
+  /* Sombra */
+  box-shadow:
+    0 0 0 4px #7a0b0b,
+    0 8px 20px rgba(0, 0, 0, 0.5);
+
+  /* Evita que la imagen se salga de las esquinas */
+  object-fit: cover;
+}
+
+@media (min-width: 600px) {
+  .imagen_nosotros {
+    width: 55%;
+  }
+}

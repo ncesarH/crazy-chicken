@@ -1,0 +1,38 @@
+/*ESTILOS BARRA DE NAVEGACION*/
+
+.Barra_navegacion {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  background-color: #1a1a1a;
+  align-items: center;
+  padding-top: 15px;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.link_barra_navegacion {
+  margin-left: 5%;
+  text-decoration: none;
+  color: white;
+  font-size: clamp(0.7rem, 1.6vw, 1.1rem);
+  display: flex;
+  align-items: center;
+}
+
+.link_activado {
+  margin-left: 5%;
+  text-decoration: none;
+  color: #ffcc00;
+  font-size: clamp(0.7rem, 1.6vw, 1.1rem);
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid #ffcc00;
+}
+
+.Imagen_inicio_link_barra_navegacion {
+  width: 17px;
+  height: 17px;
+}

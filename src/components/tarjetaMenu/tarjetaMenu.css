@@ -1,0 +1,351 @@
+.tarjeta_menu {
+  
+  height: 350px;
+  background-color: #0d0d0c;
+  display: grid;
+  grid-template-areas:
+    "imagen_menu nombre_plato"
+    "imagen_menu contenido"
+    "porcion precio";
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 40% 40% 20%;
+  margin-bottom: 85px;
+  border: solid 2px #febe02;
+  border-radius: 10px;
+  position: relative;
+}
+
+@media (min-width: 500px) {
+  .tarjeta_menu {
+    width: 45%;
+  }
+}
+
+.seccion1_tarjeta {
+  grid-area: imagen_menu;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.seccion2_tarjeta {
+  grid-area: porcion;
+  display: grid;
+  grid-template-areas:
+    "imagen_bascula titulo_porcion"
+    "imagen_bascula porcion";
+  grid-template-columns: 30% 2fr;
+  border-top: 2px solid #a00000;
+}
+
+.seccion3_tarjeta {
+  grid-area: nombre_plato;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.seccion4_tarjeta {
+  grid-area: contenido;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.seccion5_tarjeta {
+  display: flex;
+  flex-direction: column;
+  grid-area: precio;
+  border-top: 2px solid #a00000;
+  padding-top: 8px;
+  padding-left: 15px;
+}
+
+.imagen_alimento_tarjeta {
+  width: 95%;
+  height: 95%;
+}
+
+.imagen_bascula_tarjeta {
+  grid-area: imagen_bascula;
+  width: 40px;
+  height: 40px;
+  margin-top: 13px;
+}
+
+@media (min-width: 600px) {
+  .imagen_bascula_tarjeta {
+    margin-left: 40%;
+  }
+}
+
+.imagen_utencilios_parrilla_tarjeta {
+  width: 90%;
+  max-width: 120px;
+  height: auto;
+}
+
+.titulo_contenido_tarjeta {
+  background: red;
+  color: white;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1;
+
+  font-size: clamp(0.45rem, 1.3vw, 0.9rem);
+  border-radius: 10px;
+  width: fit-content;
+}
+
+@media (min-width: 550px) {
+  .titulo_contenido_tarjeta {
+    font-size: 0.7rem;
+  }
+}
+
+.titulo_plato_tarjeta {
+  margin: 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 75%;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  letter-spacing: 1px;
+  line-height: 0.9;
+  text-align: center;
+
+  /* sombra para dar profundidad */
+  text-shadow:
+    0 2px 0 #bdbdbd,
+    0 4px 8px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 650px) {
+  .titulo_plato_tarjeta {
+    font-size: 1.3rem;
+  }
+}
+
+.lista_contenido_plato_tarjeta {
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  align-self: flex-start;
+  margin-left: 10px;
+}
+
+.li_contenido_tarjeta::marker {
+  color: #febe02;
+  font-size: 1.1rem;
+}
+
+.titulo_porcion_tarjeta {
+  grid-area: titulo_porcion;
+  margin: 0;
+  font-size: clamp(0.8rem, 1.5vw, 1.3rem);
+  padding-top: 15px;
+  color: #febe02;
+}
+
+.info_gramos_tarjeta {
+  grid-area: porcion;
+  margin: 0;
+  font-size: clamp(0.6rem, 1.3vw, 1.1rem);
+  color: white;
+}
+
+.titulo_precio_tarjeta {
+  color: #febe02;
+  font-size: clamp(0.7rem, 1.9vw, 1.3rem);
+}
+
+.valor_plato_tarjeta {
+  color: white;
+  font-size: clamp(0.7rem, 1.6vw, 1.2rem);
+}
+
+.boton_tarjeta {
+  background-color: #febe02;
+  color: #4b0000;
+
+  border: 3px solid #8b0000;
+  border-radius: 50px;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(0.6rem, 1.3vw, 1.1rem);
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.boton_tarjeta:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_tarjeta:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.imagen_pollo_crazy_tarjeta {
+  width: 35%;
+  height: 35%;
+  position: absolute;
+  left: -10%;
+  top: -3%;
+}
+
+.menu_cantidad_tarjeta {
+  margin-top: 5px;
+  width: 150%;
+}
+
+.contenedor_entradas_tarjeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.entrada_cantidad_tarjeta {
+  width: 70%;
+
+  background-color: #0d0d0c;
+  color: #febe02;
+
+  border: 2px solid #febe02;
+  border-radius: 8px;
+
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  font-weight: 400;
+  text-align: center;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.entrada_cantidad_tarjeta:hover {
+  background-color: #1b1b1b;
+  box-shadow: 0 0 8px rgba(254, 190, 2, 0.6);
+}
+
+.entrada_cantidad_tarjeta:focus {
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+}
+
+.titulo_cantidad_tarjeta {
+  color: white;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(0.5rem, 1vw, 1rem);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  margin: 0;
+}
+
+.boton_cantidad_tarjeta {
+  width: 70%;
+
+  background: linear-gradient(to bottom, #febe02, #ff9d00);
+  color: #4b0000;
+
+  border: 1px solid #a30000;
+  border-radius: 9px;
+
+  font-size: clamp(0.6rem, 1.3vw, 1.1rem);
+  font-weight: bold;
+
+  letter-spacing: 0.6px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.boton_cantidad_tarjeta:hover {
+  background: linear-gradient(to bottom, #ffd447, #febe02);
+
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_cantidad_tarjeta:active {
+  transform: translateY(2px);
+
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.oferta_tarjeta {
+  width: 70%;
+  font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+  display: flex;
+  justify-content: center;
+  background-color: orangered;
+  color: yellow;
+  font-weight: bold;
+  padding: 2%;
+  margin-bottom: 20px;
+  position: absolute;
+  left: 30%;
+  top: -4%;
+
+  clip-path: polygon(
+    0% 50%,
+    12% 40%,
+    8% 20%,
+    25% 30%,
+    30% 5%,
+    40% 25%,
+    50% 0%,
+    60% 25%,
+    72% 5%,
+    80% 30%,
+    100% 20%,
+    88% 50%,
+    100% 80%,
+    80% 70%,
+    72% 95%,
+    60% 75%,
+    50% 100%,
+    40% 75%,
+    30% 95%,
+    25% 70%,
+    8% 80%,
+    12% 60%
+  );
+}
+
+.Mensaje_confirmacion_tarjeta {
+  color: white;
+  font-size: clamp(0.6rem, 1vw, 1.5rem);
+}
+
+.link_pedido_tarjeta {
+  text-decoration: none;
+  color: #ff9d00;
+}
+
+.link_pedido_tarjeta:hover {
+  border: 2px solid red;
+}
+
+.mensaje_sin_menu {
+  color: white;
+  font-size: clamp(1.2rem, 1.6vw, 2.2rem);
+  padding-bottom: 20px;
+}

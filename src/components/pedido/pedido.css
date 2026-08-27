@@ -1,0 +1,335 @@
+.pedido {
+  background: radial-gradient(
+    circle at center,
+    #7a0b0b 0%,
+    #4b0505 40%,
+    #250202 75%,
+    #120000 100%
+  );
+}
+
+.tabla_pedido {
+  
+  margin: 0 auto;
+  margin-bottom: 30px;
+  
+}
+
+.contenedor_tabla{
+  width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+td {
+  border: 1px solid white;
+  text-align: center;
+  padding: 5px;
+  color: white;
+  font-size: clamp(0.6rem, 1.4vw, 1.5rem);
+}
+
+th {
+  background-color: red;
+  color: #000;
+  font-weight: bold;
+  font-size: clamp(0.7rem, 1.6vw, 1.9rem);
+  border: 1px solid white;
+}
+
+.titulo_principal_pedido {
+  background-color: #febe02;
+  display: flex;
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 40px;
+  border: 3px solid rgb(255, 0, 0);
+}
+
+@media (min-width: 900px) {
+  .titulo_principal_pedido {
+    font-size: 25px;
+  }
+}
+
+.boton_editar_tabla_pedido,
+.boton_eliminar_tabla_pedido {
+  font-size: clamp(0.6rem, 1.5vw, 1.7rem);
+  background-color: gray;
+  color: #4b0000;
+
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: 1px solid orangered;
+}
+
+.boton_eliminar_tabla_pedido:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+  transform: translateY(-2px);
+}
+
+.boton_eliminar_tabla_pedido:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.boton_editar_tabla_pedido:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+  transform: translateY(-2px);
+}
+
+.boton_editar_tabla_pedido:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.fila_separadora_tabla_pedido td {
+  height: 20px;
+  border: none;
+}
+
+.form_editar_cantidad_tabla {
+  border: 1px solid white;
+  border-radius: 5px;
+}
+
+.mensaje_editar_tabla {
+  font-size: clamp(0.6rem, 1.5vw, 1.7rem);
+}
+
+.entrada_editar_tabla {
+  width: 100%;
+  background-color: #0d0d0c;
+  color: #febe02;
+
+  border: 1px solid #febe02;
+  border-radius: 3px;
+
+  font-weight: 400;
+  text-align: center;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.entrada_editar_tabla:hover {
+  background-color: #1b1b1b;
+  box-shadow: 0 0 8px rgba(254, 190, 2, 0.6);
+}
+
+.entrada_editar_tabla:focus {
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+}
+
+@media (min-width: 600px) {
+  .entrada_editar_tabla {
+    width: 30%;
+  }
+}
+
+.boton_aceptar_tabla,
+.boton_cancelar_tabla {
+  width: 95%;
+  font-size: clamp(0.6rem, 1.1vw, 1.4rem);
+
+  background: linear-gradient(to bottom, #febe02, #ff9d00);
+  color: #4b0000;
+
+  border: 1px solid #a30000;
+  border-radius: 4px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 600px) {
+  .boton_aceptar_tabla,
+  .boton_cancelar_tabla {
+    width: 40%;
+  }
+}
+
+.boton_aceptar_tabla:hover {
+  background: linear-gradient(to bottom, #ffd447, #febe02);
+
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_aceptar_tabla:active {
+  transform: translateY(2px);
+
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.boton_cancelar_tabla:hover {
+  background: linear-gradient(to bottom, #ffd447, #febe02);
+
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_cancelar_tabla:active {
+  transform: translateY(2px);
+
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.mensaje_sin_pedidos {
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 1.7vw, 2.4rem);
+}
+
+.link_menu_sin_pedidos {
+  text-decoration: none;
+  color: #ff9d00;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  margin-bottom: 30px;
+}
+
+.link_menu_sin_pedidos:hover {
+  border: 2px solid red;
+}
+
+.label_confirmacion_pedido {
+  color: white;
+  font-size: clamp(1.5rem, 1.7vw, 2.4rem);
+  display: flex;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+
+.entrada_confirmacion_pedido {
+  margin-right: 10px;
+  accent-color: yellow;
+  transition: 0.2s;
+}
+
+.entrada_confirmacion_pedido:hover {
+  cursor: pointer;
+  transform: scale(1.4);
+}
+
+.Mensaje_formulario_pedido {
+  color: white;
+  font-size: clamp(1.5rem, 1.7vw, 2.4rem);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.formulario_confirmacion_pedido {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: 60%;
+  margin-bottom: 30px;
+  gap: 15px;
+  border: 2px solid red;
+  border-radius: 10px;
+  padding-bottom: 15px;
+  padding-top: 15px;
+}
+
+@media (min-width: 600px) {
+  .formulario_confirmacion_pedido {
+    width: 40%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .formulario_confirmacion_pedido {
+    width: 30%;
+  }
+}
+
+.label_formulario_confirmacion_pedido {
+  color: #ff9d00;
+  font-size: clamp(1.2rem, 1.2vw, 1.8rem);
+}
+
+.entrada_formulario_confirmacion_pedido {
+  width: 100%;
+  background-color: #0d0d0c;
+  color: white;
+
+  border: 2px solid #febe02;
+  border-radius: 8px;
+
+  font-size: clamp(0.9rem, 1vw, 1.2rem);
+  font-weight: 200;
+  text-align: center;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.entrada_formulario_confirmacion_pedido:hover {
+  background-color: #1b1b1b;
+  box-shadow: 0 0 8px rgba(254, 190, 2, 0.6);
+}
+
+.entrada_formulario_confirmacion_pedido:focus {
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+}
+
+.boton_formulario_confirmacion_pedido{
+  background-color: #febe02;
+  color: #4b0000;
+
+  border: 3px solid #8b0000;
+  border-radius: 50px;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(0.6rem, 1.2vw, 1.4rem);
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+  padding: 5px;
+}
+
+.boton_formulario_confirmacion_pedido:hover {
+  background-color: green;
+  color: white;
+  box-shadow: 0 0 12px rgba(254, 190, 2, 0.8);
+
+  transform: translateY(-2px);
+}
+
+.boton_formulario_confirmacion_pedido:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #500000;
+}
+
+.mensaje_advertecia_ubicacion_pedido{
+
+  color:#febe02;
+  font-size: clamp(1.2rem, 0.9vw, 1.6rem);
+  text-align: center;
+  margin-bottom: 30px;
+
+}
