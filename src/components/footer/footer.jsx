@@ -30,7 +30,7 @@ export const Footer = () => {
         <div className="whastapp_footer">
           <p className="titulo_referencia_footer">CONTACTO:</p>
           <a
-            href="https://wa.me/573123065985?text=Hola%20Crazy%20Chicken,%20quiero%20hacer%20un%20pedido"
+            href="https://wa.me/573225794050?text=Hola%20Crazy%20Chicken,%20quiero%20hacer%20un%20pedido"
             target="_blank"
             rel="noopener noreferrer"
             className="link_footer"
