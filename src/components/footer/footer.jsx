@@ -36,7 +36,7 @@ export const Footer = () => {
             className="link_footer"
           >
             <img src={imagen_whatsapp} className="imagen_footer" alt="simbolo de whatsapp"/>
-            3123065985
+            3225794050
           </a>
 
           <p className="texto_correo_footer">carlosandrescm@gmail.com</p>

@@ -332,7 +332,7 @@
 
 .Mensaje_confirmacion_tarjeta {
   color: white;
-  font-size: clamp(0.6rem, 1vw, 1.5rem);
+  font-size: clamp(0.8rem, 1vw, 1.5rem);
 }
 
 .link_pedido_tarjeta {

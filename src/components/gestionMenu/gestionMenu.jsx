@@ -37,7 +37,6 @@ export const GestionMenu = () => {
   }, []);
 
   // Cerrar sesión
- 
 
   // Mostrar formulario para agregar
   const handleAgregar = () => {
@@ -122,87 +121,82 @@ export const GestionMenu = () => {
 
   //Guardar elemento editado
   const guardarEdicion = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  const formulario = new FormData(e.target);
-  const datos = Object.fromEntries(formulario);
+    const formulario = new FormData(e.target);
+    const datos = Object.fromEntries(formulario);
 
-  // Obtener la imagen seleccionada
-  const archivo = formulario.get("imagen");
+    // Obtener la imagen seleccionada
+    const archivo = formulario.get("imagen");
 
-  // Si el usuario seleccionó una nueva imagen
-  if (archivo && archivo.size > 0) {
-    
-    // Validar que sea una imagen
-    if (!archivo.type.startsWith("image/")) {
-      alert("Solo se permiten imágenes");
-      return;
-    }
-
-    // Validar tamaño máximo
-    if (archivo.size > 5 * 1024 * 1024) {
-      alert("La imagen no puede superar los 5 MB");
-      return;
-    }
-
-    // FormData para Cloudinary
-    const datosCloudinary = new FormData();
-
-    datosCloudinary.append("file", archivo);
-    datosCloudinary.append("upload_preset", "crazy_chicken");
-
-    // Subir nueva imagen a Cloudinary
-    const respuesta = await fetch(
-      "https://api.cloudinary.com/v1_1/vaxzxz1c/image/upload",
-      {
-        method: "POST",
-        body: datosCloudinary,
+    // Si el usuario seleccionó una nueva imagen
+    if (archivo && archivo.size > 0) {
+      // Validar que sea una imagen
+      if (!archivo.type.startsWith("image/")) {
+        alert("Solo se permiten imágenes");
+        return;
       }
-    );
 
-    const resultado = await respuesta.json();
+      // Validar tamaño máximo
+      if (archivo.size > 5 * 1024 * 1024) {
+        alert("La imagen no puede superar los 5 MB");
+        return;
+      }
 
-    // Reemplazar los datos de imagen
-    datos.imagen = resultado.secure_url;
-    datos.public_id = resultado.public_id;
+      // FormData para Cloudinary
+      const datosCloudinary = new FormData();
 
-  } else {
-    // No seleccionó una nueva imagen.
-    // Eliminamos estos campos para NO modificar
-    // la imagen existente en Firestore.
-    delete datos.imagen;
-    delete datos.public_id;
-  }
+      datosCloudinary.append("file", archivo);
+      datosCloudinary.append("upload_preset", "crazy_chicken");
 
-  // Convertir contenido en array
-  datos.contenido = datos.contenido
-    .split(",")
-    .map((frase) => frase.trim());
+      // Subir nueva imagen a Cloudinary
+      const respuesta = await fetch(
+        "https://api.cloudinary.com/v1_1/vaxzxz1c/image/upload",
+        {
+          method: "POST",
+          body: datosCloudinary,
+        },
+      );
 
-  // Convertir números
-  datos.precio = Number(datos.precio);
-  datos.porcion = Number(datos.porcion);
+      const resultado = await respuesta.json();
 
-  // Convertir booleanos
-  datos.promocion = datos.promocion === "si";
-  datos.disponible = datos.disponible === "si";
+      // Reemplazar los datos de imagen
+      datos.imagen = resultado.secure_url;
+      datos.public_id = resultado.public_id;
+    } else {
+      // No seleccionó una nueva imagen.
+      // Eliminamos estos campos para NO modificar
+      // la imagen existente en Firestore.
+      delete datos.imagen;
+      delete datos.public_id;
+    }
 
-  try {
-    // Referencia al documento que estamos editando
-    const referenciaPlato = doc(db, "menu", platoEditando.id);
+    // Convertir contenido en array
+    datos.contenido = datos.contenido.split(",").map((frase) => frase.trim());
 
-    // Actualizar los datos
-    await updateDoc(referenciaPlato, datos);
+    // Convertir números
+    datos.precio = Number(datos.precio);
+    datos.porcion = Number(datos.porcion);
 
-    setMensaje("editado");
+    // Convertir booleanos
+    datos.promocion = datos.promocion === "si";
+    datos.disponible = datos.disponible === "si";
 
-    // Cerrar formulario
-    setPlatoEditando(null);
+    try {
+      // Referencia al documento que estamos editando
+      const referenciaPlato = doc(db, "menu", platoEditando.id);
 
-  } catch (error) {
-    console.error("Error actualizando el plato:", error);
-  }
-};
+      // Actualizar los datos
+      await updateDoc(referenciaPlato, datos);
+
+      setMensaje("editado");
+
+      // Cerrar formulario
+      setPlatoEditando(null);
+    } catch (error) {
+      console.error("Error actualizando el plato:", error);
+    }
+  };
 
   // Seleccionar plato para editar
   const handleEditar = (plato) => {
@@ -249,8 +243,6 @@ export const GestionMenu = () => {
 
   return (
     <section className="administracion">
-      
-
       <h3 className="titulo_secundario_administracion">
         PANEL DE GESTION DE MENU
       </h3>
@@ -300,8 +292,8 @@ export const GestionMenu = () => {
             <input
               type="text"
               className="entrada_formulario_agregar_plato"
-              pattern="[a-záéíóúñ]+(?:\s+[a-záéíóúñ]+)*(?:,\s*[a-záéíóúñ]+(?:\s+[a-záéíóúñ]+)*)*"
-              title="Escribe frases en minúsculas separadas por comas"
+              pattern="[0-9a-záéíóúñ]+(?:\s+[0-9a-záéíóúñ]+)*(?:,\s*[0-9a-záéíóúñ]+(?:\s+[0-9a-záéíóúñ]+)*)*"
+              title="Escribe frases en minúsculas, con números opcionales y separadas por comas"
               name="contenido"
             />
           </label>
@@ -438,6 +430,8 @@ export const GestionMenu = () => {
                       className="entrada_formulario_agregar_plato"
                       name="contenido"
                       defaultValue={plato.contenido.join(", ")}
+                      pattern="[0-9a-záéíóúñ]+(?:\s+[0-9a-záéíóúñ]+)*(?:,\s*[0-9a-záéíóúñ]+(?:\s+[0-9a-záéíóúñ]+)*)*"
+                      title="Escribe frases en minúsculas, con números opcionales y separadas por comas"
                     />
                   </label>
 
@@ -480,10 +474,14 @@ export const GestionMenu = () => {
                     />
                   </label>
 
-                  <label className="label_formulario_agregar_plato">Imagen actual: <br />
-                    <img src={plato.imagen} alt="" className="imagen_actual_edicion"/>
-                    </label>
-                
+                  <label className="label_formulario_agregar_plato">
+                    Imagen actual: <br />
+                    <img
+                      src={plato.imagen}
+                      alt=""
+                      className="imagen_actual_edicion"
+                    />
+                  </label>
 
                   <label className="label_formulario_agregar_plato">
                     Seleccione una imagen si desea cambiarla:
@@ -493,7 +491,6 @@ export const GestionMenu = () => {
                       accept="image/jpeg,image/png,image/webp"
                       className="entrada_formulario_agregar_plato"
                       name="imagen"
-                     
                     />
                   </label>
 
@@ -549,7 +546,11 @@ export const GestionMenu = () => {
 
                   <p>Imagen:</p>
 
-                  <img src={plato.imagen} alt="" className="imagen_actual_edicion"/>
+                  <img
+                    src={plato.imagen}
+                    alt=""
+                    className="imagen_actual_edicion"
+                  />
 
                   <div>
                     <button
@@ -574,8 +575,6 @@ export const GestionMenu = () => {
           );
         })}
       </div>
-
-     
     </section>
   );
 };

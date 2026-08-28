@@ -1,10 +1,4 @@
 /*ESTILOS DEL CONTENIDO PRINCIPAL*/
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .contenido {
   background: radial-gradient(
     circle at center,

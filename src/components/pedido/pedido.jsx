@@ -120,7 +120,7 @@ Muchas gracias por su compra.
     console.log(mensaje);
 
     //ENVIAR MENSAJE POR WHATSAPP
-    const numero = "573123065985"; // Código del país + número
+    const numero = "573225794050"; // Código del país + número
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 
     //ENVIAR MENSAJE POR CORREO
