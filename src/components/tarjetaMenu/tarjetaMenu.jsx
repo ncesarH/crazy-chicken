@@ -75,7 +75,7 @@ export const TarjetaMenu = ({ setPedido, pedido }) => {
 
     const temporizador = setTimeout(() => {
       setMensajeConfirmacion("");
-    }, 12000);
+    }, 8000);
 
     return () => clearTimeout(temporizador);
   }, [mensajeConfirmacion]);

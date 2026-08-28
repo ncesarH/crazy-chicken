@@ -9,10 +9,11 @@
     "porcion precio";
   grid-template-columns: 50% 50%;
   grid-template-rows: 40% 40% 20%;
-  margin-bottom: 85px;
+  margin-bottom: 90px;
   border: solid 2px #febe02;
   border-radius: 10px;
   position: relative;
+  padding-bottom: 30px;
 }
 
 @media (min-width: 500px) {
@@ -175,6 +176,7 @@
 .boton_tarjeta {
   background-color: #febe02;
   color: #4b0000;
+  height: 20px;
 
   border: 3px solid #8b0000;
   border-radius: 50px;
@@ -221,6 +223,8 @@
 
 .entrada_cantidad_tarjeta {
   width: 70%;
+  height: 25px;
+  margin-bottom: 3px;
 
   background-color: #0d0d0c;
   color: #febe02;
@@ -259,6 +263,7 @@
 
 .boton_cantidad_tarjeta {
   width: 70%;
+  height: 25px;
 
   background: linear-gradient(to bottom, #febe02, #ff9d00);
   color: #4b0000;
